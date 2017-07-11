@@ -1,11 +1,15 @@
 ### 创建Spring Boot工程
 
-创建一个Spring Boot的工程非常简单，首先使用eclipse创建一个普通的maven工程，然后在pom中添加一个`spring-boot-starter-parent`的节点，这是一个特殊的starter，有以下两个作用：
+创建一个Spring Boot的工程非常简单，首先使用eclipse创建一个普通的maven工程，然后在pom中添加一个`spring-boot-starter-parent`的节点，这是一个特殊的starter，有以下一些特性：
 
-1. 提供了一些有用的Maven默认配置
+1. 提供了一些有用的Maven默认配置（默认编译级别是Java1.6，默认编码是utf-8）
 2. 提供了一个`dependency-management`节点，这样的话其它的相关依赖便可以省略version标记。但是其本身并不提供任何依赖
+3. 恰到好处的资源过滤
+4. 恰到好处的插件配置（exec插件，surefire，Git commit ID，shade）
+5. 恰到好处的对 application.properties 和 application.yml 进行筛选，包括特定profile（profile-specific）的文件
 
-其它的Starters只简单提供开发特定类型应用所需的依赖。由于我们准备开发一个web应用，因此继续添加spring-boot-starter-web依赖。这时再看看maven的依赖树会发现Tomcat、Spring Boot等相关的依赖都已引入。
+
+其它的Starters只简单提供开发特定类型应用所需的依赖。由于我们准备开发一个web应用，因此继续添加spring-boot-starter-web依赖。这时再看看maven的依赖树会发现Tomcat、Spring Boot等相关的依赖都已引入，并且就连这些库的版本也都是Spring Boot精选的适配做好的。注意Spring Boot每次发布都关联一个Spring框架的基础版本（这里是4.3.9），所以强烈建议你不要自己指定Spring版本。
 
 ![](http://7xry05.com1.z0.glb.clouddn.com/201707111832_191.png)
 
@@ -46,6 +50,25 @@
 </project>
 ```
 
+### 不使用parent POM的情况下引入Spring Boot
+
+处于某些原因你不能继承spring-boot-starter-parent的POM，这时候可以在pom中通过设置`scope=import`的依赖达到同样的效果如下所示：
+```xml
+<dependencyManagement>
+	<dependencies>
+		<dependency>
+		<!-- Import dependency management from Spring Boot -->
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-dependencies</artifactId>
+		<version>1.4.1.BUILD-SNAPSHOT</version>
+		<type>pom</type>
+		<scope>import</scope>
+		</dependency>
+	</dependencies>
+</dependencyManagement>
+```
+
+
 ### 编写代码
 
 在`src/main/java`下创建一个helloworld.java测试类，内容如下，这时便可以直接run java application来运行程序了。
@@ -69,10 +92,10 @@ public class HelloWorld {
 
 main方法是java标准的程序入口方法，在main中通过调用run将业务委托给了Spring Boot的SpringApplication类，SpringApplication类将引导应用启动Spring，并传递args数组以暴露所有的命令行参数。关于SpringApplication源码给出的注释是：
 > Classes that can be used to bootstrap and launch a Spring application from a Java main method.By default class will perform the following steps to bootstrap your application:
-1. Create an appropriate ApplicationContext instance
-2. Register a CommandLinePropertySource to expose command line arguments as Spring properties
-3. Refresh the application context, loading all singleton beans
-4. Trigger any CommandLineRunner beans
+> 1. Create an appropriate ApplicationContext instance
+> 2. Register a CommandLinePropertySource to expose command line arguments as Spring properties
+> 3. Refresh the application context, loading all singleton beans
+> 4. Trigger any CommandLineRunner beans
 
 
 ### 创建可执行jar
