@@ -12,5 +12,5 @@
 
 关于grep console的更多设置及其含义可以参考以下链接：
 
-[Add color to eclipse console output using the log level](https://atechblogagain.wordpress.com/2013/06/03/add-color-to-eclipse-console-output-using-the-log-level/)
-[Grep Console - User Guide](http://marian.schedenig.name/wp-content/static/grepconsole_userguide/)
+- [Add color to eclipse console output using the log level](https://atechblogagain.wordpress.com/2013/06/03/add-color-to-eclipse-console-output-using-the-log-level/)
+- [Grep Console - User Guide](http://marian.schedenig.name/wp-content/static/grepconsole_userguide/)
