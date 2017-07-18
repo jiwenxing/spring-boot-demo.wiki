@@ -41,10 +41,10 @@ public class Person {
 
 注意：两种方式的properties文件都位于classpath根路径下，内容如下：
 
-> person.age = 22
-person.firstName = jverson
-person.lastName = jj
-person.salary = 11111111
+> person.age = 22    
+person.firstName = jverson    
+person.lastName = jj    
+person.salary = 11111111    
 
 其中`ignoreUnknownFields = false`表示当属性不匹配时抛出异常
 
