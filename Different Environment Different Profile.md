@@ -60,11 +60,11 @@ car.price = 55.3
 </profiles>
 ```
 
-### 和上图一样依然创建相应的`application-{xxx}.properties`文件，只是将application.properties的内容改为下面这样即可
+#### 和上图一样依然创建相应的`application-{xxx}.properties`文件，只是将application.properties的内容改为下面这样即可
 
 > spring.profiles.active = @spring.profiles.active@
 
-### 这时在eclipse的`Run Configuration`中新建打包命令如下，运行即可按照dev的配置打包，同理将其中的命令改为`clean install -Pprod`即可按照prod的配置打成生产包。
+#### 这时在eclipse的`Run Configuration`中新建打包命令如下，运行即可按照dev的配置打包，同理将其中的命令改为`clean install -Pprod`即可按照prod的配置打成生产包。
 
 ![](http://7xry05.com1.z0.glb.clouddn.com/201707191521_661.png)
 
