@@ -9,3 +9,6 @@
   - [Log Configuration](https://github.com/jiwenxing/spring-boot-demo/wiki/Spring-Boot-Log-Configuration)
 - [Bean Configuration by Properties Files](https://github.com/jiwenxing/spring-boot-demo/wiki/Bean-Configuration-by-Properties-Files)
 - [Different Environment Using Different Profile](https://github.com/jiwenxing/spring-boot-demo/wiki/Different-Environment-Different-Profile)
+- [Web Developing]()
+  - [Using Velocity](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-Velocity-as-Template-Engine)
+  - [Using FreeMaker]()
