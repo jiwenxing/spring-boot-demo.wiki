@@ -1,5 +1,5 @@
 
-工作以来服务端的模板引擎一直使用的是Velocity，直到最近在试用Spring Boot 1.5的时候突然发现永不了了，上网一查原来是SpringBoot从1.5版本将1.4中标记为`deprecated`的方法和类直接移除掉了（移除上个版本废弃的内容也是Spring Boot的一贯做法）。
+工作以来服务端的模板引擎一直使用的是Velocity，直到最近在试用Spring Boot 1.5的时候突然发现用不了了，上网一查原来是SpringBoot从1.5版本将1.4中标记为`deprecated`的方法和类直接移除掉了（移除上个版本废弃的内容也是Spring Boot的一贯做法）。
 
 ![](http://7xry05.com1.z0.glb.clouddn.com/201707211809_650.jpg)
 
