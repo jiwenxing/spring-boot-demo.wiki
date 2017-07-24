@@ -11,4 +11,4 @@
 - [Different Environment Using Different Profile](https://github.com/jiwenxing/spring-boot-demo/wiki/Different-Environment-Different-Profile)
 - [Web Developing]()
   - [Using Velocity](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-Velocity-as-Template-Engine)
-  - [Using FreeMaker]()
+  - [Using FreeMaker](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-FreeMaker-as-Template-Engine)
