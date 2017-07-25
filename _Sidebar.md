@@ -12,3 +12,4 @@
 - [Web Developing]()
   - [Using Velocity](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-Velocity-as-Template-Engine)
   - [Using FreeMaker](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-FreeMaker-as-Template-Engine)
+  - [Error Handling](https://github.com/jiwenxing/spring-boot-demo/wiki/Error-Handling)
