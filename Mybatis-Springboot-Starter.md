@@ -27,10 +27,10 @@
 
 ### 添加配置
 
-> spring.datasource.url=jdbc:MySql://192.168.192.125:3358/spring_boot_test?useUnicode=true
-spring.datasource.username=root
-spring.datasource.password=root
-spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+> spring.datasource.url=jdbc:MySql://192.168.192.125:3358/spring_boot_test?useUnicode=true    
+spring.datasource.username=root  
+spring.datasource.password=root  
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver  
 
 springboot会自动使用配置创建DataSource，然后通过SqlSessionFactoryBean将DataSource传入构造SqlSessionFactory实例。而SqlSessionFactory是mybatis的核心，类似一种连接池管理类，每次的数据操作都将由连接池来分配连接后进行。
 
@@ -112,9 +112,9 @@ public interface UserMapper {
 ```
 
 另外对于xml方式配置文件中还需要增加一些mybatis的配置以指定配置文件
-> #mybatis.config-locations=classpath:mybatis/mybatis-config.xml
-mybatis.mapper-locations=classpath:mapper/*.xml
-mybatis.type-aliases-package=com.jverson
+> #mybatis.config-locations=classpath:mybatis/mybatis-config.xml  
+mybatis.mapper-locations=classpath:mapper/*.xml  
+mybatis.type-aliases-package=com.jverson  
 
 其中mybatis-config.xml中定义了一些别名
 ```xml
