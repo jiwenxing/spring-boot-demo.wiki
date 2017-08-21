@@ -38,7 +38,6 @@ springboot会自动使用配置创建DataSource，然后通过SqlSessionFactoryB
 ```java
 @Mapper
 public interface UserMapper {
-	//通过注解实现sql与方法的映射
 	@Select("SELECT * FROM USER WHERE name = #{name}")
 	List<User> findByName(@Param("name") String name);
 
@@ -47,15 +46,57 @@ public interface UserMapper {
 	
 	@Update("UPDATE user SET name = #{name}, age = #{age} WHERE id = #{id}")
 	void update(User user);
-	
-	//通过xml配置实现映射（传统方式）
-	List<User> getAll();
 }
 ```
 
 注意这里有两种方式实现对象方法与数据库操作sql之间的映射，注解方式和xml配置方式，相对传统的xml配置方式，注解方式要清爽很多。
 
-对于注解方式的几个方法已经可以直接使用了，对getAll方法，需要创建一个xml配置文件将mapper接口方法与对应的sql映射起来。
+### 单元测试
+
+对于注解方式spring注入Mapper便可以直接调用了。
+```java
+@RunWith(SpringRunner.class)
+@SpringBootTest(classes = HelloSpringBoot.class)
+public class MybatisTest {
+
+	@Autowired UserMapper userMapper;
+	JdbcType jdbcType;
+	
+	@Test
+	public void testInsert(){
+		User user = new User();
+		user.setName("kobe");
+		user.setAge(41);
+		userMapper.insert(user);
+	}
+	
+	@Test
+	public void testQuery(){
+		assertTrue(userMapper.findByName("kobe").size()==1);
+	}
+	
+	@Test
+	public void testQueryAll(){
+		assertTrue(userMapper.getAll().size()>0);
+	}
+	
+	@Test
+	public void testUpdate(){
+		User user = new User();
+		user.setId(1L);
+		user.setName("james");
+		userMapper.update(user);
+		assertTrue(userMapper.findByName("james").size()==1);
+	}
+	
+}
+```
+其中HelloSpringBoot为程序的主入口类。
+
+
+### xml配置方式
+
+对于传统的xml配置方式，需要创建一个xml配置文件将mapper接口方法与对应的sql映射起来，之前的项目一直用这种方式，已经很熟悉了。
 `UserMapper.xml`
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -132,46 +173,7 @@ mybatis.type-aliases-package=com.jverson
 </configuration>
 ```
 
-### 单元测试
 
-```java
-@RunWith(SpringRunner.class)
-@SpringBootTest(classes = HelloSpringBoot.class)
-public class MybatisTest {
-
-	@Autowired UserMapper userMapper;
-	JdbcType jdbcType;
-	
-//	@Test
-	public void testInsert(){
-		User user = new User();
-		user.setName("kobe");
-		user.setAge(41);
-		userMapper.insert(user);
-	}
-	
-//	@Test
-	public void testQuery(){
-		assertTrue(userMapper.findByName("kobe").size()==1);
-	}
-	
-	@Test
-	public void testQueryAll(){
-		assertTrue(userMapper.getAll().size()>0);
-	}
-	
-//	@Test
-	public void testUpdate(){
-		User user = new User();
-		user.setId(1L);
-		user.setName("james");
-		userMapper.update(user);
-		assertTrue(userMapper.findByName("james").size()==1);
-	}
-	
-}
-```
-其中HelloSpringBoot为程序的主入口类。
 
 ### 更新操作属性为空的情况
 当更新操作传入的对象某些属性为空时希望该字段不会被更新，及updateSelective的功能，在传统使用配置文件的方式中使用判断既可以解决，但是在注解的方式中还不知道要怎么去写，不过后面会介绍更加好用的通用mapper则封装有现成的方法`updateSelective`以供使用。
