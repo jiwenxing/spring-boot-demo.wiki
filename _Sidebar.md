@@ -14,7 +14,7 @@
   - [Using FreeMaker](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-FreeMaker-as-Template-Engine)
   - [Error Handling](https://github.com/jiwenxing/spring-boot-demo/wiki/Error-Handling)
   - [Custom Favicon](https://github.com/jiwenxing/spring-boot-demo/wiki/Custom-Favicon)
-- [Using Database]
+- [Using Database]()
   - [About Database About ORM]()
   - [MyBatis-Spring-Boot-Starter](https://github.com/jiwenxing/spring-boot-demo/wiki/Mybatis-Springboot-Starter)
   - [Mybatis Common Mapper]()
