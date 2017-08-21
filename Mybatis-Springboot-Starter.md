@@ -188,5 +188,5 @@ public class MybatisTest {
 
 ### 参考
 
-[Examples for MyBatis-Spring-Boot-Starter](https://github.com/ityouknow/spring-boot-examples)
-[mybatis-spring-boot-autoconfigure](http://www.mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/)
+- [Examples for MyBatis-Spring-Boot-Starter](https://github.com/ityouknow/spring-boot-examples)
+- [mybatis-spring-boot-autoconfigure](http://www.mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/)
