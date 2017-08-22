@@ -49,7 +49,7 @@ public interface UserMapper {
 }
 ```
 
-注意这里有两种方式实现对象方法与数据库操作sql之间的映射，注解方式和xml配置方式，相对传统的xml配置方式，注解方式要清爽很多。
+注意这里有两种方式实现对象方法与数据库操作sql之间的映射，注解方式和xml配置方式，相对传统的xml配置方式，注解方式要清爽很多。但是这只针对于简单语句来说，Java 注解对于稍微复杂的语句就会力不从心并且会显得更加混乱。因此，如果你需要做很复杂的事情，那么最好使用 XML 来映射语句。
 
 ### 单元测试
 
@@ -188,7 +188,87 @@ mybatis.type-aliases-package=com.jverson
 
 ![](http://7xry05.com1.z0.glb.clouddn.com/201708211740_408.pn，可以看到其他部分的日志依然是配置文件中配的INFO级别，但是mapper包中执行sql的debug日志也显示出来了。)
 
+### 扩展-关于Mybatis的SqlSessionFactory
+
+每个基于 MyBatis 的应用都是以一个 SqlSessionFactory 的实例为中心的。SqlSessionFactory 的实例可以通过 SqlSessionFactoryBuilder 获得。而 SqlSessionFactoryBuilder 则可以从 XML 配置文件或一个预先定制的 Configuration 的实例构建出 SqlSessionFactory 的实例。
+
+#### 使用xml构建SqlSessionFactory
+
+```java
+String resource = "org/mybatis/example/mybatis-config.xml";
+InputStream inputStream = Resources.getResourceAsStream(resource);
+SqlSessionFactory sqlSessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
+```
+ xml简单配置示例，其中mappers 元素则是包含一组 mapper 映射器（这些 mapper 的 XML 文件包含了 SQL 代码和映射定义信息）。
+
+ ```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+  <environments default="development">
+    <environment id="development">
+      <transactionManager type="JDBC"/>
+      <dataSource type="POOLED">
+        <property name="driver" value="${driver}"/>
+        <property name="url" value="${url}"/>
+        <property name="username" value="${username}"/>
+        <property name="password" value="${password}"/>
+      </dataSource>
+    </environment>
+  </environments>
+  <mappers>
+    <mapper resource="org/mybatis/example/BlogMapper.xml"/>
+  </mappers>
+</configuration>
+ ```
+
+#### 不使用xml构建SqlSessionFactory
+
+```java
+DataSource dataSource = BlogDataSourceFactory.getBlogDataSource();
+TransactionFactory transactionFactory = new JdbcTransactionFactory();
+Environment environment = new Environment("development", transactionFactory, dataSource);
+Configuration configuration = new Configuration(environment);
+configuration.addMapper(BlogMapper.class);
+SqlSessionFactory sqlSessionFactory = new SqlSessionFactoryBuilder().build(configuration);
+```
+
+但需要注意的是，configuration 添加了一个映射器类（mapper class）。映射器类是 Java 类，它们包含 SQL 映射语句的注解从而避免了 XML 文件的依赖。但是**由于 Java 注解的一些限制加之某些 MyBatis 映射的复杂性，XML 映射对于大多数高级映射（比如：嵌套 Join 映射）来说仍然是必须的。有鉴于此，如果存在一个对等的 XML 配置文件的话，MyBatis 会自动查找并加载它。**
+
+
+有了 SqlSessionFactory ，顾名思义，我们就可以从中获得 SqlSession 的实例了。SqlSession 完全包含了面向数据库执行 SQL 命令所需的所有方法。你可以通过 SqlSession 实例来直接执行已映射的 SQL 语句。
+
+```java
+@Autowired SqlSessionFactory sqlSessionFactory;
+	
+@Test
+public void testInsert(){
+	SqlSession session = sqlSessionFactory.openSession();
+	UserMapper userMapper = session.getMapper(UserMapper.class);
+	User user = new User();
+	user.setName("kobe");
+	user.setAge(41);
+	try {
+		userMapper.insert(user);
+	} finally {
+		session.close();
+	}
+}
+```
+
+通常通过上面的形式从sqlSession中获取mapper来执行相应的方法，这样相对来说依然比较繁琐，而在MyBatis-Spring-Boot-Starter中，它会自动通过SqlSessionFactory创建一个SqlSessionTemplate实例，扫描所有的mapper将其与SqlSessionTemplate关联，并**将所有的mapper注册到spring的容器中**，这样在使用MyBatis-Spring-Boot-Starter时，就可以不用像上面那么麻烦，直接注入mapper即可。
+
+
+### 如何选择
+
+注解方式对于简单的场景开发更加高效，不需要映射配置文件，但是对于稍微复杂的sql场景则不够灵活，力不从心。xml方式可以满足各种使用场景，但是繁琐的映射配置真的烦人，好在后面会介绍基于mybatis的通用mapper结合了两种方式的有点，灵活并且不需要配置。
+
+选择何种方式以及映射语句的定义的一致性对你来说有多重要这些完全取决于你和你的团队。换句话说，永远不要拘泥于一种方式，你可以很轻松的在基于注解和 XML 的语句映射方式间自由移植和切换。
+
 ### 参考
 
 - [Examples for MyBatis-Spring-Boot-Starter](https://github.com/ityouknow/spring-boot-examples)
 - [mybatis-spring-boot-autoconfigure](http://www.mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/)
+- [mybatis-getting-started](http://www.mybatis.org/mybatis-3/zh/getting-started.html)
