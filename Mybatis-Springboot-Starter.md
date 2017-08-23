@@ -60,7 +60,6 @@ public interface UserMapper {
 public class MybatisTest {
 
 	@Autowired UserMapper userMapper;
-	JdbcType jdbcType;
 	
 	@Test
 	public void testInsert(){
