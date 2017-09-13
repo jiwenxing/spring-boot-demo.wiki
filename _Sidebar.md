@@ -12,6 +12,7 @@
 - [Web Developing]()
   - [Using Velocity](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-Velocity-as-Template-Engine)
   - [Using FreeMaker](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-FreeMaker-as-Template-Engine)
+  - [Configuring Spring MVC](https://github.com/jiwenxing/spring-boot-demo/wiki/WebMvcConfig)
   - [Error Handling](https://github.com/jiwenxing/spring-boot-demo/wiki/Error-Handling)
   - [Custom Favicon](https://github.com/jiwenxing/spring-boot-demo/wiki/Custom-Favicon)
 - [Using Database]()
