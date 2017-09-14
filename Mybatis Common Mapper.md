@@ -179,7 +179,7 @@ public class CountryService {
 
 关于mapper的详细用法就不搬运了，在下面的参考文档中都能找到。
 
-[官方文档地址](https://github.com/abel533/mapper-boot-starter)
-[github代码示例](https://github.com/abel533/MyBatis-Spring-Boot)
-[如何使用分页插件PageHelper](https://github.com/pagehelper/Mybatis-PageHelper/blob/master/wikis/zh/HowToUse.md)
-[Mapper3通用接口大全](http://git.oschina.net/free/Mapper/blob/master/wiki/mapper3/5.Mappers.md#mapper3%E9%80%9A%E7%94%A8%E6%8E%A5%E5%8F%A3%E5%A4%A7%E5%85%A8)
+- [官方文档地址](https://github.com/abel533/mapper-boot-starter)
+- [github代码示例](https://github.com/abel533/MyBatis-Spring-Boot)
+- [如何使用分页插件PageHelper](https://github.com/pagehelper/Mybatis-PageHelper/blob/master/wikis/zh/HowToUse.md)
+- [Mapper3通用接口大全](http://git.oschina.net/free/Mapper/blob/master/wiki/mapper3/5.Mappers.md#mapper3%E9%80%9A%E7%94%A8%E6%8E%A5%E5%8F%A3%E5%A4%A7%E5%85%A8)
