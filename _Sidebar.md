@@ -16,7 +16,7 @@
   - [Error Handling](https://github.com/jiwenxing/spring-boot-demo/wiki/Error-Handling)
   - [Custom Favicon](https://github.com/jiwenxing/spring-boot-demo/wiki/Custom-Favicon)
 - [Using Database](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-Database)
-  - [About JDBC]()
+  - [About JDBC](https://github.com/jiwenxing/spring-boot-demo/wiki/About-JDBC)
   - [About ORM](https://github.com/jiwenxing/spring-boot-demo/wiki/Talking-About-ORM)
   - [MyBatis-Spring-Boot-Starter](https://github.com/jiwenxing/spring-boot-demo/wiki/Mybatis-Springboot-Starter)
   - [Mybatis Common Mapper](https://github.com/jiwenxing/spring-boot-demo/wiki/Mybatis-Common-Mapper)
