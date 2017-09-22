@@ -20,4 +20,4 @@
   - [About ORM](https://github.com/jiwenxing/spring-boot-demo/wiki/Talking-About-ORM)
   - [MyBatis-Spring-Boot-Starter](https://github.com/jiwenxing/spring-boot-demo/wiki/Mybatis-Springboot-Starter)
   - [Mybatis Common Mapper](https://github.com/jiwenxing/spring-boot-demo/wiki/Mybatis-Common-Mapper)
-  - [Spring Data JPA]()
+  - [Spring Data JPA](https://github.com/jiwenxing/spring-boot-demo/wiki/Spring-Data-JPA)

@@ -132,14 +132,7 @@ public int increaseSalary(int after, int before);
 ```
 
 
-## Spring Data JPA对事务的支持
-
-默认情况下，Spring Data JPA实现的方法都是使用事务的。针对查询类型的方法，其等价于@Transactional(readOnly=true)；增删改类型的方法，等价于@Transactional。可以看出，除了将查询的方法设为只读事务外，其他事务属性均采用默认值。
-
-当然除了在持久层使用事务注解以外，开发者也可以在业务层方法上使用@Transactional指定事务属性，这主要针对一个业务层方法多次调用持久层方法的情况。持久层的事务会根据设置的事务传播行为来决定是挂起业务层事务还是加入业务层的事务。
-
-
-## springboot使用Spring Data JPA（spring-boot-starter-data-jpa）
+## springboot集成`Spring Data JPA`
 
 springboot官方提供了集成Spring Data JPA的starter: `spring-boot-starter-data-jpa`，该依赖集成了`Hibernate`、`Spring Data JPA`以及`Spring ORMs`（Core ORM support from the Spring Framework）。使用方法非常简单。
 
@@ -191,6 +184,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
 ```
 
 [github](https://github.com/jiwenxing/spring-boot/tree/master/spring-boot-samples/spring-boot-sample-data-jpa)中有具体的demo工程实现可以参考，注意demo中使用的是H2内存数据库。
+
+
+## Spring Data JPA对事务的支持
+
+默认情况下，Spring Data JPA实现的方法都是使用事务的。针对查询类型的方法，其等价于@Transactional(readOnly=true)；增删改类型的方法，等价于@Transactional。可以看出，除了将查询的方法设为只读事务外，其他事务属性均采用默认值。
+
+当然除了在持久层使用事务注解以外，开发者也可以在业务层方法上使用@Transactional指定事务属性，这主要针对一个业务层方法多次调用持久层方法的情况。持久层的事务会根据设置的事务传播行为来决定是挂起业务层事务还是加入业务层的事务。
 
 
 ## References
