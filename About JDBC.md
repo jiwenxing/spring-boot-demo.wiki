@@ -77,7 +77,9 @@ public static void main(String[] args) {
 
 使用事务原理很简单，When a connection is created, it is in auto-commit mode.The way to allow two or more statements to be grouped into a transaction is to disable the auto-commit mode（conn.setAutoCommit(false)）。在所有操作执行完成以后统一进行提交`conn.commit();`。
 
-下面的代码有三个update操作，其中第二个试图去更新一个不存在的表user1会抛出异常。在不使用事务的时候，会发现第一条更新操作生效而后两条失败，如果使用了事务控制，则三条更新语句都不会生效。而在spring中使用事务只需要一个注解即可，原理都一样。
+下面的代码有三个update操作，其中第二个试图去更新一个不存在的表user1会抛出异常。在不使用事务的时候，会发现第一条更新操作生效而后两条失败，如果使用了事务控制，则三条更新语句都不会生效。
+
+在spring中使用事务只需要一个注解即可，原理都一样。具体可参考[Spring的参考文档](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/transaction.html#transaction-declarative-annotations)
 
 ```java
 Class.forName("com.mysql.jdbc.Driver"); //加载JDBC驱动，成功后会自动将Driver类的实例注册到DriverManager中
