@@ -21,3 +21,4 @@
   - [MyBatis-Spring-Boot-Starter](https://github.com/jiwenxing/spring-boot-demo/wiki/Mybatis-Springboot-Starter)
   - [Mybatis Common Mapper](https://github.com/jiwenxing/spring-boot-demo/wiki/Mybatis-Common-Mapper)
   - [Spring Data JPA](https://github.com/jiwenxing/spring-boot-demo/wiki/Spring-Data-JPA)
+- [Using RestTemplate](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-RestTemplate)
