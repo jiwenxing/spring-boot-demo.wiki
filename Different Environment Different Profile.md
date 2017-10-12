@@ -88,6 +88,26 @@ public static void main(String[] args) {
 
 ![](http://7xry05.com1.z0.glb.clouddn.com/201707191529_714.png)
 
+### 开发环境标识
+
+在开发或者预发布环境中一般我们需要对一些拦截器进行屏蔽，最简单的方式是在拦截器中添加
+
+```java
+// 是否开发模式，默认false
+@Value(value = "${devMode:false}")
+private boolean devMode;
+```
+
+然后讲需要屏蔽的逻辑写到下面
+
+```java
+if (!devMode) {
+	//...
+}
+```
+
+最后只需要在预发布或测试环境的配置文件中添加`devMode=true`配置即可。
+
 ### 参考
 
 - [SPRING BOOT PROPERTIES PER MAVEN PROFILE](http://dolszewski.com/spring/spring-boot-properties-per-maven-profile/)
