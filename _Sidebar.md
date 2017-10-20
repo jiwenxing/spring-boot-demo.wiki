@@ -23,3 +23,4 @@
   - [Spring Data JPA](https://github.com/jiwenxing/spring-boot-demo/wiki/Spring-Data-JPA)
 - [Using RestTemplate](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-RestTemplate)
 - [JavaMailSender](https://github.com/jiwenxing/spring-boot-demo/wiki/JavaMailSender)
+- [Cross-Origin Resource Sharing (CORS)](https://github.com/jiwenxing/spring-boot-demo/wiki/CORS)

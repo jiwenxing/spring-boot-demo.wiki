@@ -207,6 +207,7 @@ public void sendInlineResourceMail(){
 如果用到发送邮件的功能需求，则可以直接将本例中的`MailSenderService`类引入直接调用即可，其中这些方法都经过了测试，使用方法可参考单元测试。
 
 [MailSenderService.java](https://github.com/jiwenxing/spring-boot-demo/blob/master/src/main/java/com/jverson/springboot/demos/MailSenderService.java)
+
 [MailSenderTest.java](https://github.com/jiwenxing/spring-boot-demo/blob/master/src/test/java/com/jverson/test/MailSenderTest.java)
 
 ## References
