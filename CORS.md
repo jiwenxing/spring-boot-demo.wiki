@@ -12,18 +12,11 @@
 
 ### JSONP方式
 
-jsonp的原理是动态添加`<script>`标签来调用服务器提供的js脚本（script标签本身就不受跨域限制），而ajax的核心是通过XmlHttpRequest获取非本页内容。但是JSONP只支持GET请求，CORS支持所有类型的HTTP请求。JSONP的优势在于支持老式浏览器，以及可以向不支持CORS的网站请求数据。因此ajax和jsonp其实本质上是不同的东西。**因此JSONP的跨域实现不需要服务端支持，也不需要浏览器支持。**
+jsonp的原理是动态添加`<script>`标签来调用服务器提供的js脚本（script标签本身就不受跨域限制），而ajax的核心是通过XmlHttpRequest获取非本页内容。但是JSONP只支持GET请求，CORS支持所有类型的HTTP请求。JSONP的优势在于支持老式浏览器，以及可以向不支持CORS的网站请求数据。因此ajax和jsonp其实本质上是不同的东西。
 
 > Web页面上调用js文件时则不受是否跨域的影响，不仅如此，我们还发现凡是拥有"src"这个属性的标签都拥有跨域的能力，比如`<script>`、`<img>`、`<iframe>`
 
-JSONP调用示例：
-
-```JavaScript
-$.getJSON("http://b.test.com/api/rest", function(data) {
-    console.log(JSON.parse(data).value);
-});
-```
-关于jsonp的原理详细可参考：[JSONP是什么](https://segmentfault.com/a/1190000007935557)
+随着浏览器对cors的支持和新技术的出现，感觉jsonp现在使用的不多了，这里不再深究，关于jsonp的详细原理详细可参考：[JSONP是什么](https://segmentfault.com/a/1190000007935557)
 
 ## CORS方式实现跨域
 
