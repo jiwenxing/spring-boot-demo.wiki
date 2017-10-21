@@ -105,6 +105,7 @@ $.ajax({
 
 3. fetch方式
 
+```JavaScript
 fetch('http://b.test.com/api/rest', 
   {credentials: 'include'}  //注意这里的设置，支持跨域发送cookies
 ).then(function(res) {
@@ -118,7 +119,7 @@ fetch('http://b.test.com/api/rest',
 }, function(e) {
   console.log("Fetch failed!", e);
 });
-
+```
 
 值得注意的一点是：服务器端 Access-Control-Allow-Credentials = true时，参数Access-Control-Allow-Origin 的值不能为 '*'，必须为具体的origin。
 
