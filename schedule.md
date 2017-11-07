@@ -28,3 +28,11 @@ Quartz是一个功能完善的任务调度框架，支持集群环境下的任�
 如果是集成Spring框架开发应用，则使用Spring的``注解实现，简洁方便省事。但是此类应用很可能是集群部署，因此需要通过一定的途径避免集群环境下任务被多次调用的现象发生。常见的方法有使用redis存储一个会过期的常量锁，每台容器执行器先读取锁变量值判断任务是否已被执行；另一种常见的方法是只让指定IP的容器执行定时任务（存在单点的问题）。
 
 如果在集群环境下，想实现定时任务的可视化管理，或者想做一个统一的定时任务应用，亦或者定时任务的场景非常复杂，则建议使用企业级应用系统常用的Quartz，而且现在Spring 或者 Springboot继承Quartz也非常方便。
+
+
+### 代码示例
+
+下面对三种方式具体实现做详细解读：
+- [Java Timer & TimerTask](https://github.com/jiwenxing/spring-boot-demo/wiki/Timer)
+- [Quartz介绍](https://github.com/jiwenxing/spring-boot-demo/wiki/quartz)
+- [Spring Boot集成Quartz](https://github.com/jiwenxing/spring-boot-demo/wiki/quartz-springboot)
