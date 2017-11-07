@@ -24,3 +24,7 @@
 - [Using RestTemplate](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-RestTemplate)
 - [JavaMailSender](https://github.com/jiwenxing/spring-boot-demo/wiki/JavaMailSender)
 - [Cross-Origin Resource Sharing (CORS)](https://github.com/jiwenxing/spring-boot-demo/wiki/CORS)
+- [Schedule Task](https://github.com/jiwenxing/spring-boot-demo/wiki/schedule)
+  - [Java Timer & TimerTask](https://github.com/jiwenxing/spring-boot-demo/wiki/Timer)
+  - [Quartz Introduction](https://github.com/jiwenxing/spring-boot-demo/wiki/quartz)
+  - [Quartz with Spring Boot](https://github.com/jiwenxing/spring-boot-demo/wiki/quartz-springboot)
