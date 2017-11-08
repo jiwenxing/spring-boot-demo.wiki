@@ -1,4 +1,5 @@
-Spring Boot 简化了基于 Spring 的应用开发，内嵌服务器，只需要很少的Spring配置便可以创建一个独立的、产品级别的 Spring 应用。
+Spring Boot 是由 Pivotal 团队提供的全新框架，其设计目的是用来简化新 Spring 应用的初始搭建以及开发过程。该框架使用了特定的方式来进行配置，从而使开发人员不再需要定义样板化的配置。通过这种方式，Spring Boot 致力于在蓬勃发展的快速应用开发领域 (rapid application development) 成为领导者。
+
 
 ### Spring Boot 的主要目标
 
@@ -25,3 +26,6 @@ Spring Boot 简化了基于 Spring 的应用开发，内嵌服务器，只需要
 - 提供运行时的应用监控
 - 极大的提高了开发、部署效率
 - 与云计算天然集成
+
+
+多年以来，Spring IO 平台饱受非议的一点就是大量的 XML 配置以及复杂的依赖管理。事实上 Spring 每个新版本的推出都以减少配置作为自己的主要目标（例如增加 @Service、@Configuration 等注解），而 Spring Boot 所实现的功能则超出了这个任务的描述，开发人员不仅不再需要编写XML，而且在一些场景中甚至不需要编写繁琐的import语句。Spring Boot 的目标不在于为已解决的问题域提供新的解决方案，而是为 Spring 平台带来另一种开发体验，从而简化对这些已有技术的使用。对于已经熟悉 Spring 生态系统的开发人员来说，Spring Boot 是一个很理想的选择，不过对于采用 Spring 技术的新人来说，Spring Boot 提供一种更简洁的方式来使用这些技术。
