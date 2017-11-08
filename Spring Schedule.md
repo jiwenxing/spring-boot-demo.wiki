@@ -68,11 +68,11 @@ public class ScheduledTaskService {
 
 执行结果：
 
-> hello scheduled. current time:15:46:26, thread: 26
-hello scheduled. current time:15:46:28, thread: 26
-hello scheduled. current time:15:46:30, thread: 26
-task skip 15:46:30, thread: 26
-hello scheduled. current time:15:46:32, thread: 26
+> hello scheduled. current time:15:46:26, thread: 26   
+hello scheduled. current time:15:46:28, thread: 26   
+hello scheduled. current time:15:46:30, thread: 26   
+task skip 15:46:30, thread: 26   
+hello scheduled. current time:15:46:32, thread: 26   
 
 ### 使用多线程
 
@@ -98,14 +98,14 @@ public class SchedulingConfig implements SchedulingConfigurer {
 }
 ```
 
-> hello scheduled. current time:15:43:22, thread: 27
-hello scheduled. current time:15:43:24, thread: 28
-task skip 15:43:25, thread: 26
-hello scheduled. current time:15:43:26, thread: 27
-hello scheduled. current time:15:43:28, thread: 28
-hello scheduled. current time:15:43:30, thread: 26
-task skip 15:43:30, thread: 46
-hello scheduled. current time:15:43:32, thread: 48
+> hello scheduled. current time:15:43:22, thread: 27   
+hello scheduled. current time:15:43:24, thread: 28   
+task skip 15:43:25, thread: 26   
+hello scheduled. current time:15:43:26, thread: 27   
+hello scheduled. current time:15:43:28, thread: 28   
+hello scheduled. current time:15:43:30, thread: 26   
+task skip 15:43:30, thread: 46   
+hello scheduled. current time:15:43:32, thread: 48  
 
 
 ### References
