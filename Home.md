@@ -13,7 +13,9 @@ Spring Boot 发布于 2014 年，它秉承“习惯优于配置”的理念可�
 
 ### Todo
 
-- NoSQL 30 Redis、MongoDB、Elasticsearch、LDAP等，对比并实践其中一些
+Redis、Elasticsearch...
+
+- NoSQL 30 Redis、MongoDB、LDAP等，对比并实践其中一些
 - ElasticSearch 
 - websocket 42 作为h5推出的服务器推送技术，还是有很多使用场景
 - Testing  41  单元测试，养成一个良好写单元测试的习惯很有必要
