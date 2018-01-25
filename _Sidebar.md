@@ -30,3 +30,4 @@
   - [Quartz Introduction](https://github.com/jiwenxing/spring-boot-demo/wiki/Quartz-%E4%BB%8B%E7%BB%8D)
   - [Quartz with Spring Boot](https://github.com/jiwenxing/spring-boot-demo/wiki/quartz-springboot)
 - [Spring Events](https://github.com/jiwenxing/spring-boot-demo/wiki/Spring-Events)
+- [Spring @Conditional Annotation](https://github.com/jiwenxing/spring-boot-demo/wiki/Spring-Conditional-Annotation)
