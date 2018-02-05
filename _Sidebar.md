@@ -15,6 +15,7 @@
   - [Configuring Spring MVC](https://github.com/jiwenxing/spring-boot-demo/wiki/WebMvcConfig)
   - [Error Handling](https://github.com/jiwenxing/spring-boot-demo/wiki/Error-Handling)
   - [Custom Favicon](https://github.com/jiwenxing/spring-boot-demo/wiki/Custom-Favicon)
+  - [Custom Return Format(Json or XML)](https://github.com/jiwenxing/spring-boot-demo/wiki/Custom-Return-Format)
 - [Using Database](https://github.com/jiwenxing/spring-boot-demo/wiki/Using-Database)
   - [About JDBC](https://github.com/jiwenxing/spring-boot-demo/wiki/About-JDBC)
   - [About ORM](https://github.com/jiwenxing/spring-boot-demo/wiki/Talking-About-ORM)
