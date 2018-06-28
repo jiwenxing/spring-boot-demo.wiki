@@ -115,10 +115,10 @@ Spring Data JPA为自定义查询提供了一些表达条件查询的关键字�
 public interface UserDao extends Repository<AccountInfo, Long> { 
  
 	@Query("select a from AccountInfo a where a.accountId = ?1") 
-	public AccountInfo findByAccountId(Long accountId); 
+	AccountInfo findByAccountId(Long accountId); 
 	 
 	   @Query("select a from AccountInfo a where a.balance > ?1") 
-	public Page<AccountInfo> findByBalanceGreaterThan( 
+	Page<AccountInfo> findByBalanceGreaterThan( 
 	Integer balance,Pageable pageable); 
 }
 ```
@@ -128,8 +128,16 @@ public interface UserDao extends Repository<AccountInfo, Long> {
 ```java
 @Modifying 
 @Query("update AccountInfo a set a.salary = ?1 where a.salary < ?2") 
-public int increaseSalary(int after, int before);
+int increaseSalary(int after, int before);
 ```
+
+删除的写法稍微有些特殊：
+
+```java
+@Transactional
+int deleteByCountrycode(@Param("countrycode") String countrycode); 
+```
+
 
 
 ## springboot集成`Spring Data JPA`
