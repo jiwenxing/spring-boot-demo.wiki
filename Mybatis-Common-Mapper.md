@@ -61,7 +61,7 @@ public interface MyMapper<T> extends Mapper<T>, MySqlMapper<T> {
 }
 ```
 
-**这里要特别注意MyMapper不要和别的Mapper放在一个包下，要不然启动会报错**
+*这里要特别注意 MyMapper 不要和别的 Mapper 放在一个包下，要不然启动会报错*
 
 > sun.reflect.generics.reflectiveObjects.TypeVariableImpl cannot be cast to java.lang.Class
 
